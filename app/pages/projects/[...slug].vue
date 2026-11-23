@@ -67,7 +67,7 @@ watchEffect(() => {
       <div class="z-20 absolute inset-0 bg-gradient-to-t from-golden/25 via-black/75 to-black" />
 
       <div class="z-30 relative flex flex-col justify-end min-h-72">
-        <div class="grid grid-cols-2 gap-x-6 gap-y-4">
+        <div class="sm:grid grid-cols-2 flex flex-col gap-x-6 sm:gap-y-4">
           <div>
             <p class="text-xs uppercase tracking-wider opacity-60 mb-1" v-text="page.meta.label ?? 'Position'" />
             <p class="text-sm font-medium" v-text="page.meta.acting ?? '—'" />

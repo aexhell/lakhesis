@@ -10,4 +10,23 @@ export const defaultHero = {
   front_page: true
 }
 
-export const useHeroInfo = () => useState<HeroInfo>('hero-info', () => ({ ...defaultHero }))
+export const useHeroInfo = () => {
+  const { t, locale } = useI18n()
+  const hero = useState<HeroInfo>('hero-info', () => ({
+    title: t('hero.title'),
+    description: t('hero.description'),
+    front_page: true
+  }))
+
+  watch(locale, () => {
+    if (hero.value.front_page) {
+      hero.value = {
+        title: t('hero.title'),
+        description: t('hero.description'),
+        front_page: true
+      }
+    }
+  })
+
+  return hero
+}

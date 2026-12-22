@@ -1,0 +1,19 @@
+{
+  "hero": {
+    "title": "Desarrollador web y diseñador UX",
+    "description": "Tejiendo el tapiz virtual de Internet, desarrollando experiencias inmersivas en línea"
+  },
+  "titles": {
+    "home": "Inicio",
+    "projects": "Proyectos"
+  },
+  "project": {
+    "position": "Puesto",
+    "year": "Año",
+    "role": "Rol",
+    "type": "Tipo",
+    "tech": "Tecnologías",
+    "live": "Visitar",
+    "source": "Código"
+  }
+}

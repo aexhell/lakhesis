@@ -1,0 +1,19 @@
+{
+  "hero": {
+    "title": "Web Developer & UX Designer",
+    "description": "Weaving the virtual tapestry of the Internet, developing immersive online experiences"
+  },
+  "titles": {
+    "home": "Home",
+    "projects": "Projects"
+  },
+  "project": {
+    "position": "Position",
+    "year": "Year",
+    "role": "Role",
+    "type": "Type",
+    "tech": "Tech",
+    "live": "Live",
+    "source": "Source"
+  }
+}

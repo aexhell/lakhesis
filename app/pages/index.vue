@@ -22,14 +22,18 @@
 </template>
 
 <script setup>
-import { defaultHero } from '~/composables/useHeroInfo'
-
 const hovering = ref(0);
+const { locale, t, defaultLocale } = useI18n()
+const hero = useHeroInfo()
 
-definePageMeta({ title: 'Home', verticalTitle: 'Aexhell' });
+definePageMeta({ title: 'titles.home', verticalTitle: 'Aexhell' });
 
-const { data: projects } = await useAsyncData('project-list', () =>
-   queryCollection('content').where('path', 'like', '/projects/%').all()
+const { data: projects } = await useAsyncData(
+  () => `project-list-${locale.value}`,
+  () => queryCollection(`content_${locale.value}`)
+    .where('path', 'LIKE', '/projects/%')
+    .all(),
+  { watch: [locale] }
 )
 
 const yearOf = (v) => {
@@ -41,7 +45,7 @@ const grouped = computed(() => {
   const map = new Map()
 
   for (const proj of [...(projects.value ?? [])]
-    .sort((a, b) => Number(b.meta.year) - Number(a.meta.year))) {   // global: nuevo → viejo
+    .sort((a, b) => Number(b.meta.year) - Number(a.meta.year))) {
     const year = Math.trunc(Number(proj.meta.year))
     if (!map.has(year)) map.set(year, [])
     map.get(year).push(proj)
@@ -49,11 +53,15 @@ const grouped = computed(() => {
 
   return [...map.entries()].map(([year, items]) => ({
     year,
-    items: [...items].reverse()   // dentro del año: el más nuevo al final (abajo)
+    items: [...items].reverse()
   }))
 })
 
-const hero = useHeroInfo()
-
-watchEffect(() => { hero.value = defaultHero })
+watchEffect(() => {
+  hero.value = {
+    title: t('hero.title'),
+    description: t('hero.description'),
+    front_page: true
+  }
+})
 </script>

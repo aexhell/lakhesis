@@ -3,13 +3,18 @@ import { defaultHero } from '~/composables/useHeroInfo'
 
 const route = useRoute()
 const requestUrl = useRequestURL()
+const { locale, t } = useI18n()
 const hero = useHeroInfo()
+const contentPath = computed(() => {
+  const slug = route.params.slug
+  return `/${Array.isArray(slug) ? slug.join('/') : slug ?? ''}`
+})
 
 const { data: page, status } = useLazyAsyncData(
   () => `page-${route.path}`,
   async () => {
     // await new Promise(r => setTimeout(r, 5000))  
-    return queryCollection('content').path(route.path).first()
+    return queryCollection(`content_${locale.value}`).path(route.path).first()
   },
   { watch: [() => route.path] }
 )
@@ -46,8 +51,8 @@ watchEffect(() => {
   if (!page.value && (status.value === 'idle' || status.value === 'pending')) return
 
   hero.value = {
-    title: page.value?.title ?? defaultHero.title,
-    description: page.value?.meta?.summary ?? page.value?.meta?.description ?? defaultHero.description,
+    title: page.value?.title ?? (page.value ? defaultHero.title : t('hero.title')),
+    description: page.value?.meta?.summary ?? page.value?.meta?.description ?? (page.value ? defaultHero.description : t('hero.description')),
     front_page: page.value ? false : true
   }
 })
@@ -69,23 +74,23 @@ watchEffect(() => {
       <div class="z-30 relative flex flex-col justify-end min-h-72">
         <div class="sm:grid grid-cols-2 flex flex-col gap-x-6 sm:gap-y-4">
           <div>
-            <p class="text-xs uppercase tracking-wider opacity-60 mb-1" v-text="page.meta.label ?? 'Position'" />
+            <p class="text-xs uppercase tracking-wider opacity-60 mb-1" v-text="t('project.position')" />
             <p class="text-sm font-medium" v-text="page.meta.acting ?? '—'" />
           </div>
           <div>
-            <p class="text-xs uppercase tracking-wider opacity-60 mb-1">Year</p>
+            <p class="text-xs uppercase tracking-wider opacity-60 mb-1" v-text="t('project.year')" />
             <p class="text-sm font-medium" v-text="page.meta.year ?? '—'" />
           </div>
           <div>
-            <p class="text-xs uppercase tracking-wider opacity-60 mb-1">Role</p>
+            <p class="text-xs uppercase tracking-wider opacity-60 mb-1" v-text="t('project.role')" />
             <p class="text-sm font-medium" v-text="page.meta.role ?? '—'" />
           </div>
           <div>
-            <p class="text-xs uppercase tracking-wider opacity-60 mb-1">Type</p>
+            <p class="text-xs uppercase tracking-wider opacity-60 mb-1" v-text="t('project.type')" />
             <p class="text-sm font-medium" v-text="page.meta.type ?? '—'" />
           </div>
           <div class="col-span-2">
-            <p class="text-xs uppercase tracking-wider opacity-60 mb-1">Tech</p>
+            <p class="text-xs uppercase tracking-wider opacity-60 mb-1" v-text="t('project.tech')" />
             <div class="flex flex-wrap gap-2">
               <span
                 v-for="tech in page.meta.tech ?? []"
@@ -99,9 +104,9 @@ watchEffect(() => {
 
         <div v-if="page.meta.live || page.meta.repo" class="flex flex-wrap gap-4 mt-6">
           <a v-if="page.meta.live" :href="page.meta.live" target="_blank"
-             class="text-white/75 text-sm underline underline-offset-4 hover:opacity-70 transition-opacity">Live ↗</a>
+             class="text-white/75 text-sm underline underline-offset-4 hover:opacity-70 transition-opacity">{{ t('project.live') }} ↗</a>
           <a v-if="page.meta.repo" :href="page.meta.repo" target="_blank"
-             class="text-white/75 text-sm underline underline-offset-4 hover:opacity-70 transition-opacity">Source ↗</a>
+             class="text-white/75 text-sm underline underline-offset-4 hover:opacity-70 transition-opacity">{{ t('project.source') }} ↗</a>
         </div>
       </div>
     </div>

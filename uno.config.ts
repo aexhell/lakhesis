@@ -9,7 +9,7 @@ export default defineConfig({
       golden: 'rgba(204, 201, 196, 1)'
    },
    fontFamily: {
-      sans: '"Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif',
+      sans: '"Public Sans", "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif',
       display: '"Playfair Display SC", Georgia, serif',
       serif: '"Playfair Display Variable", Georgia, serif',
       mono: '"JetBrains Mono", ui-monospace, monospace'

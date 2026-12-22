@@ -3,7 +3,21 @@ export default defineNuxtConfig({
   modules: [
     '@nuxt/content',
     '@unocss/nuxt',
+    '@nuxtjs/i18n',
   ],
+  i18n: {
+    defaultLocale: 'en',
+    langDir: 'locales',
+    strategy: 'no_prefix',
+    locales: [
+      { code: 'en', name: 'English', language: 'en-US', file: 'en.json' },
+      { code: 'es', name: 'Español', language: 'es-ES', file: 'es.json' },
+    ],
+    detectBrowserLanguage: {
+      useCookie: true,
+      cookieKey: 'i18n_redirected', // da un poco igual
+    },
+  },
   devtools: { enabled: false },
   compatibilityDate: '2024-04-03',
   css: ['@/assets/fonts.css', '@/assets/app.css'],
@@ -13,7 +27,6 @@ export default defineNuxtConfig({
     head: {
       htmlAttrs: {
         class: '',
-        lang: 'en'
       },
       titleTemplate: '%s Aexhell',
       meta: [

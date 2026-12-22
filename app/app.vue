@@ -1,16 +1,20 @@
 <template>
   <div class="p-8 w-full h-full box-border overflow-hidden">
     <div class="absolute w-8 h-full top-0 left-0 z-[10]">
-      <Isotype class="w-5 h-5 absolute top-2 left-2" />
+      <Isotype class="w-5 h-5 absolute top-1.5 left-1.5" />
       <Logotype class="w-8 h-8 absolute bottom-20 left-0 rotate--90" />
       <span class="text-xs uppercase absolute bottom-8 left-2 vertical-text"><b>2026</b> ©</span>
-      <div class="w-4 h-4 rounded-tl-1.5 bg-main absolute bottom-32 left-2"></div>
-      <div class="w-4 h-4 rounded-tr-1.5 bg-main absolute bottom-38 left-2"></div>
-      <div class="w-4 h-4 rounded-bl-1.5 bg-main absolute bottom-44 left-2"></div>
-      <div class="w-4 h-4 rounded-br-1.5 bg-main absolute bottom-50 left-2"></div>
-      <div class="cube-anim w-4 h-4 bg-main absolute top-3/5 left-2"></div>
+      <div class="cube-anim w-4 h-4 bg-main absolute top-8 left-2"></div>
+    </div>
+    <div class="w-8 h-full top-0 right-0 z-[10] absolute">
+      <div class="w-4 h-4 rounded-tl-1.5 bg-main absolute bottom-26 right-2"></div>
+      <div class="w-4 h-4 rounded-tr-1.5 bg-main absolute bottom-20 right-2"></div>
+      <div class="w-4 h-4 rounded-bl-1.5 bg-main absolute bottom-14 right-2"></div>
+      <div class="w-4 h-4 rounded-br-1.5 bg-main absolute bottom-8 right-2"></div>
     </div>
     <div id="LIENZO" class="z-[10] size-container w-full relative overflow-hidden grid-background h-full flex box-border border border-solid border-main">
+      <div class="w-6 h-6 bg-main absolute bottom-0 right-0 rounded-tl-full"></div>
+      <div class="w-6 h-6 bg-main absolute top-0 right-0 rounded-bl-full"></div>
       <VerticalTitle />
       <div class="relative flex ml-12 xl:ml-16 lg:ml-8 items-stretch w-full h-full min-h-0">
         <Transition name="hero" mode="out-in">
